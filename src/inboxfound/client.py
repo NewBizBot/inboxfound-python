@@ -688,7 +688,7 @@ class InboxFound(_BaseClient):
         retry_pending: bool = False,
         idempotency_key: str | None = None,
         poll: bool = True,
-        max_poll_seconds: float = 180.0,
+        max_poll_seconds: float = 300.0,
     ) -> JobResponse[FindResult]:
         """Find a person's work email address via POST /api/v1/find (+ automatic polling)."""
         payload = _build_find_payload(
@@ -746,7 +746,7 @@ class InboxFound(_BaseClient):
         upstream_status: str | None = None,
         only_catch_all_or_risky: bool = False,
         poll: bool = True,
-        max_poll_seconds: float = 180.0,
+        max_poll_seconds: float = 300.0,
     ) -> JobResponse[VerifyResult]:
         """Verify an email address via POST /api/v1/verify with optional $0 upstream short-circuit."""
         if not isinstance(email, str) or not email.strip():
@@ -1243,7 +1243,7 @@ class AsyncInboxFound(_BaseClient):
         retry_pending: bool = False,
         idempotency_key: str | None = None,
         poll: bool = True,
-        max_poll_seconds: float = 180.0,
+        max_poll_seconds: float = 300.0,
     ) -> JobResponse[FindResult]:
         """Find a person's work email address via POST /api/v1/find (+ automatic polling)."""
         payload = _build_find_payload(
@@ -1301,7 +1301,7 @@ class AsyncInboxFound(_BaseClient):
         upstream_status: str | None = None,
         only_catch_all_or_risky: bool = False,
         poll: bool = True,
-        max_poll_seconds: float = 180.0,
+        max_poll_seconds: float = 300.0,
     ) -> JobResponse[VerifyResult]:
         """Verify an email address via POST /api/v1/verify with optional $0 upstream short-circuit."""
         if not isinstance(email, str) or not email.strip():

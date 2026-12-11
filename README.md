@@ -31,19 +31,26 @@ Live blind Wave-4 production benchmark across 246 unique jobs (176 confirmed SMT
 | — Barracuda | 7 | 7 / 7 (100.0%) | 0 | — |
 | — Mimecast | 5 | 5 / 5 (100.0%) | 0 | — |
 | **Custom MX (GWS/M365-backed)** | 15 | **15 / 15 (100.0%)** | 0 | **0 / 15 (0.0%)** |
-| **Opaque Self-Hosted Catch-All** | 12 | 0 / 12 (0.0%) | 12 (`$0.00`) | *(same 15 controls)* |
+| **Opaque Self-Hosted Catch-All** | 12 | 0 / 12 (0.0%) | 12 (`$0.00`) | — |
+| **Custom MX Historical Comparator-Invalid (Disagreements)** | 10 | 6 / 10 (unverified disagreement) | 4 (`$0.00`) | — |
 | **All Blind Fabricated Negative Controls** | **70** | **0 false positives** | **69 held + 1 `invalid`** | **0 / 70 (0.00%)** |
+
+> *Methodology note:* Positive target cohorts are stratified from historical third-party comparator (AMF) labels rather than live inbox-send delivery receipts; the 10 historical comparator-invalid rows are disclosed separately as unverified disagreements. Observed `0 / 70` control FP does not establish a 0% population FP rate. Catch-all median latency is ~89s (p95 ~194s); the SDK defaults to `max_poll_seconds=300.0`.
 
 ## Installation
 
+Install directly from GitHub (zero mandatory dependencies — Python stdlib only):
+
 ```bash
-pip install inboxfound
+pip install git+https://github.com/NewBizBot/inboxfound-python.git
+# Once published to PyPI:
+# pip install inboxfound
 ```
 
 Optional native async HTTP transport via `httpx` (not required — `AsyncInboxFound` works out of the box via `asyncio.to_thread`):
 
 ```bash
-pip install "inboxfound[async]"
+pip install "inboxfound[async] @ git+https://github.com/NewBizBot/inboxfound-python.git"
 ```
 
 Set your API key via environment variable:
