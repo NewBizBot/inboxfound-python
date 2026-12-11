@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inboxfound"
+version = "1.0.0"
+description = "Official zero-dependency Python SDK and CLI for the InboxFound B2B email finding and catch-all verification API."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "NewBizBot, Inc.", email = "jarvis@newbizbot.ai" },
+]
+maintainers = [
+  { name = "NewBizBot, Inc.", email = "jarvis@newbizbot.ai" },
+]
+keywords = [
+  "inboxfound",
+  "email-verification",
+  "email-finder",
+  "catch-all",
+  "b2b",
+  "deliverability",
+  "sdk",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Email",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+async = ["httpx>=0.27"]
+
+[project.scripts]
+inboxfound = "inboxfound.cli:main"
+
+[project.urls]
+Homepage = "https://inboxfound.com/integrations/sdk"
+Documentation = "https://docs.inboxfound.com"
+Repository = "https://github.com/NewBizBot/inboxfound-python"
+Issues = "https://github.com/NewBizBot/inboxfound-python/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inboxfound"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/README.md",
+  "/LICENSE",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
