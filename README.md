@@ -18,24 +18,7 @@ Pay only for definite answers. Unresolved, `catch_all`, `unknown`, `not_found`, 
 | **Email Verify** (`POST /api/v1/verify`) | **$0.002** (`$2 / 1k`) | Definite `valid` (incl. catch-all `profile_linked`) or `invalid` | **$0.00** |
 | **Account / Job Status** | **$0.00** | Always free (`GET /api/v1/account`, `GET /api/v1/jobs/:id`, `POST /api/v1/jobs/batch`) | **$0.00** |
 
-## Verified Catch-All Benchmark (Dec 11, 2026)
-
-Live blind Wave-4 production benchmark across 246 unique jobs (176 confirmed SMTP catch-all & enterprise-gateway targets + 70 blind fabricated nonexistent negative controls on the exact same domains, 100% completion):
-
-| Mail Stack (Confirmed SMTP Catch-All / Gateway) | Real Targets | Resolved `valid` | Unresolved (`$0.00` billed) | Blind Negative-Control FP Rate |
-|---|---:|---:|---:|---:|
-| **Google Workspace** (SMTP catch-all) | 60 | **59 / 60 (98.3%)** | 1 (`catch_all`) | **0 / 20 (0.0%)** |
-| **Microsoft 365** (SMTP catch-all) | 39 | **37 / 39 (94.9%)** | 2 (`catch_all`) | **0 / 20 (0.0%)** |
-| **Enterprise Security Gateways** (Proofpoint, Barracuda, Mimecast) | 40 | **39 / 40 (97.5%)** | 1 (`unknown`) | **0 / 15 (0.0%)** |
-| — Proofpoint | 28 | 27 / 28 (96.4%) | 1 | — |
-| — Barracuda | 7 | 7 / 7 (100.0%) | 0 | — |
-| — Mimecast | 5 | 5 / 5 (100.0%) | 0 | — |
-| **Custom MX (GWS/M365-backed)** | 15 | **15 / 15 (100.0%)** | 0 | **0 / 15 (0.0%)** |
-| **Opaque Self-Hosted Catch-All** | 12 | 0 / 12 (0.0%) | 12 (`$0.00`) | — |
-| **Custom MX Historical Comparator-Invalid (Disagreements)** | 10 | 6 / 10 (unverified disagreement) | 4 (`$0.00`) | — |
-| **All Blind Fabricated Negative Controls** | **70** | **0 false positives** | **69 held + 1 `invalid`** | **0 / 70 (0.00%)** |
-
-> *Methodology note:* Positive target cohorts are stratified from historical third-party comparator (AMF) labels rather than live inbox-send delivery receipts; the 10 historical comparator-invalid rows are disclosed separately as unverified disagreements. Observed `0 / 70` control FP does not establish a 0% population FP rate. Catch-all median latency is ~89s (p95 ~194s); the SDK defaults to `max_poll_seconds=300.0`.
+> **Catch-all latency note:** Standard SMTP checks finish in seconds; catch-all second-pass checks typically take ~1–2 minutes (zero test emails sent). The SDK defaults to `max_poll_seconds=300.0` so slow catch-all jobs settle cleanly.
 
 ## Installation
 
