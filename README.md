@@ -2,7 +2,7 @@
 
 Official, **zero-dependency** Python 3.10+ SDK and CLI for [InboxFound](https://inboxfound.com/integrations/sdk) — B2B email finding and catch-all email verification backed by live mailbox & identity resolution.
 
-- **Zero mandatory runtime dependencies** (`pip install inboxfound` uses Python stdlib only — no version conflicts).
+- **Zero mandatory runtime dependencies** for the standard library client.
 - **Sync & Async clients** (`InboxFound` via `urllib.request`, `AsyncInboxFound` via `httpx.AsyncClient` when installed or zero-install `asyncio.to_thread` fallback).
 - **100% OpenAPI v1 parity** across all 7 REST endpoints with typed frozen dataclasses (`py.typed` / PEP 561).
 - **Built-in polling, chunking, and retries**: auto-polls `202` jobs via `GET /api/v1/jobs/:id?wait=true`, auto-chunks `>20` IDs on `POST /api/v1/jobs/batch` and `>1,000` rows on batch submits, and retries `429`/`5xx` with jittered exponential backoff honoring `Retry-After`.
@@ -22,25 +22,16 @@ Pay only for definite answers. Unresolved, `catch_all`, `unknown`, `not_found`, 
 
 ## Installation
 
-Install directly from GitHub (zero mandatory dependencies — Python stdlib only):
+Install the prebuilt Python 3.10+ wheel in a virtual environment. Preview an existing CSV locally before setting up an account.
 
-```bash
-pip install git+https://github.com/NewBizBot/inboxfound-python.git
-# Once published to PyPI:
-# pip install inboxfound
+```sh
+python -m pip install https://github.com/NewBizBot/inboxfound-python/releases/download/v1.0.0/inboxfound-1.0.0-py3-none-any.whl
+inboxfound rescue leads.csv --dry-run
 ```
 
-Optional native async HTTP transport via `httpx` (not required — `AsyncInboxFound` works out of the box via `asyncio.to_thread`):
+The preview shows how many rows need a second check and what they could cost. It requires no API key and sends no rows to InboxFound. Check the counts before running a live batch, especially if the status column is missing or has empty cells.
 
-```bash
-pip install "inboxfound[async] @ git+https://github.com/NewBizBot/inboxfound-python.git"
-```
-
-Set your API key via environment variable:
-
-```bash
-export INBOXFOUND_API_KEY="ak_your_api_key"
-```
+For live checks, [create an account](https://inboxfound.com/sign-up?utm_source=github&utm_medium=package&utm_campaign=python), [create a scoped API key](https://inboxfound.com/app/keys) and set `INBOXFOUND_API_KEY` in your server environment. The async client uses `asyncio.to_thread` by default and can use `httpx` if installed.
 
 ## Quickstart
 
@@ -56,14 +47,14 @@ with InboxFound() as client:  # reads INBOXFOUND_API_KEY
 
     # Find a work email (auto-polls if 202 queued/running)
     found = client.find("example.com", name="Rachel Okafor")
-    print(found.email, found.status, found.result.confidence, found.charged_usd)
+    print(found.email, found.status, found.result.confidence if found.result else None, found.charged_usd)
 
     # Or split first/last name
     found2 = client.find("example.com", first_name="Rachel", last_name="Okafor")
 
     # Verify a single address (including catch-all identity resolution)
     verified = client.verify("rachel@example.com")
-    print(verified.status, verified.result.reason, verified.result.provider)
+    print(verified.status, verified.result.reason if verified.result else None)
 
     # Catch-All Second-Pass local $0.00 short-circuit
     skipped = client.verify(
@@ -84,7 +75,7 @@ from inboxfound import AsyncInboxFound
 async def main() -> None:
     async with AsyncInboxFound() as client:
         res = await client.verify("rachel@example.com")
-        print(res.status, res.result.reason, res.charged_usd)
+        print(res.status, res.result.reason if res.result else None, res.charged_usd)
 
 asyncio.run(main())
 ```
@@ -155,7 +146,7 @@ All API and client failures raise typed subclasses of `InboxFoundError`:
 - **Docs:** [docs.inboxfound.com](https://docs.inboxfound.com)
 - **SDK Portal:** [inboxfound.com/integrations/sdk](https://inboxfound.com/integrations/sdk)
 - **Source:** [github.com/NewBizBot/inboxfound-python](https://github.com/NewBizBot/inboxfound-python)
-- **Support:** [jarvis@newbizbot.ai](mailto:jarvis@newbizbot.ai)
+- [Report a problem](https://github.com/NewBizBot/inboxfound-python/issues)
 
 ## License
 

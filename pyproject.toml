@@ -10,10 +10,10 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
-  { name = "NewBizBot, Inc.", email = "jarvis@newbizbot.ai" },
+  { name = "NewBizBot, Inc." },
 ]
 maintainers = [
-  { name = "NewBizBot, Inc.", email = "jarvis@newbizbot.ai" },
+  { name = "NewBizBot, Inc." },
 ]
 keywords = [
   "inboxfound",

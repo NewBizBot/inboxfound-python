@@ -123,7 +123,7 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="inboxfound",
         description=(
             "InboxFound CLI — find B2B emails, verify addresses, and rescue catch-all CSVs "
-            "(support: jarvis@newbizbot.ai)."
+            "(support: https://inboxfound.com/integrations/sdk)."
         ),
     )
     parser.add_argument("--version", action="version", version=f"inboxfound {__version__}")
@@ -146,7 +146,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_find.add_argument("--idempotency-key", default=None, help="Optional 16-100 char Idempotency-Key.")
     p_find.add_argument("--no-wait", action="store_true", help="Do not pass ?wait=true on initial submit.")
     p_find.add_argument("--no-poll", action="store_true", help="Return immediately without polling to completion.")
-    p_find.add_argument("--max-poll-seconds", type=float, default=180.0, help="Max polling time in seconds.")
+    p_find.add_argument("--max-poll-seconds", type=float, default=300.0, help="Max polling time in seconds (default 300).")
     p_find.add_argument("--json", action="store_true", help="Output raw JSON.")
 
     # verify
@@ -166,7 +166,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_verify.add_argument("--idempotency-key", default=None, help="Optional 16-100 char Idempotency-Key.")
     p_verify.add_argument("--no-wait", action="store_true", help="Do not pass ?wait=true on initial submit.")
     p_verify.add_argument("--no-poll", action="store_true", help="Return immediately without polling to completion.")
-    p_verify.add_argument("--max-poll-seconds", type=float, default=180.0, help="Max polling time in seconds.")
+    p_verify.add_argument("--max-poll-seconds", type=float, default=300.0, help="Max polling time in seconds (default 300).")
     p_verify.add_argument("--json", action="store_true", help="Output raw JSON.")
 
     # job

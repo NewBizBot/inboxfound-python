@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from inboxfound import InboxFound, TransportRequest, TransportResponse
-from inboxfound.cli import main
+from inboxfound.cli import _build_parser, main
 
 from conftest import (
     TEST_BASE_URL,
@@ -19,6 +19,13 @@ from conftest import (
     sample_find_job,
     sample_verify_job,
 )
+
+
+@pytest.mark.parametrize("command", [["find", "--name", "Sample", "--domain", "example.invalid"], ["verify", "sample@example.invalid"]])
+def test_single_lookup_poll_window(command: list[str]) -> None:
+    parser = _build_parser()
+    assert parser.parse_args(command).max_poll_seconds == 300
+    assert parser.parse_args([*command, "--max-poll-seconds", "17"]).max_poll_seconds == 17
 
 
 def test_cli_account_find_verify_job(capsys: pytest.CaptureFixture[str]) -> None:
