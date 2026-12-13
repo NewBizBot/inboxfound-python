@@ -8,6 +8,8 @@ Official, **zero-dependency** Python 3.10+ SDK and CLI for [InboxFound](https://
 - **Built-in polling, chunking, and retries**: auto-polls `202` jobs via `GET /api/v1/jobs/:id?wait=true`, auto-chunks `>20` IDs on `POST /api/v1/jobs/batch` and `>1,000` rows on batch submits, and retries `429`/`5xx` with jittered exponential backoff honoring `Retry-After`.
 - **Catch-All Second-Pass `$0.00` short-circuit**: skip already-decided `valid`/`invalid` rows from BounceVerify, ZeroBounce, MillionVerifier, or NeverBounce locally at `$0.00` — both in Python and via `inboxfound rescue`.
 
+[Connect to Claude](https://claude.ai/plugins/id/plugin_01HEw5ib4zvTAFjSdHye28Jp) · [Five Claude workflows](https://inboxfound.com/integrations/claude?utm_source=github&utm_medium=referral&utm_campaign=claude#workflows)
+
 ## Pricing
 
 Pay only for definite answers. Unresolved, `catch_all`, `unknown`, `not_found`, and failed lookups are released at **`$0.00`**:
